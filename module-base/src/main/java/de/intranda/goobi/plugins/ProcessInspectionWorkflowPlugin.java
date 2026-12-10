@@ -6,7 +6,6 @@ import java.util.List;
 
 import org.apache.commons.configuration.HierarchicalConfiguration;
 import org.apache.commons.configuration.XMLConfiguration;
-import org.apache.commons.configuration.tree.xpath.XPathExpressionEngine;
 import org.apache.commons.lang.StringEscapeUtils;
 import org.apache.commons.lang3.StringUtils;
 import org.goobi.beans.DatabaseObject;
@@ -19,6 +18,7 @@ import org.goobi.production.plugin.interfaces.IPlugin;
 import org.goobi.production.plugin.interfaces.IWorkflowPlugin;
 
 import de.sub.goobi.config.ConfigPlugins;
+import de.sub.goobi.config.SafeXPathExpressionEngine;
 import de.sub.goobi.helper.CloseStepHelper;
 import de.sub.goobi.helper.Helper;
 import de.sub.goobi.helper.enums.StepStatus;
@@ -88,7 +88,7 @@ public class ProcessInspectionWorkflowPlugin implements IWorkflowPlugin, IPlugin
      */
     public ProcessInspectionWorkflowPlugin() {
         XMLConfiguration config = ConfigPlugins.getPluginConfig(title);
-        config.setExpressionEngine(new XPathExpressionEngine());
+        config.setExpressionEngine(new SafeXPathExpressionEngine());
         processStepName = config.getString("/stepName", "");
         metadataList = Arrays.asList(config.getStringArray("/metadata"));
 
